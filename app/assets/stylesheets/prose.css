@@ -2,9 +2,11 @@
   /* Markdown tables
   /* -------------------------------------------------------------------------- */
   /* display: block + width: max-content lets a small table shrink to its own
-     content instead of stretching across the column. Cells don't wrap, so a
-     table too wide for the column scrolls sideways with its rows intact rather
-     than being crushed into one-word columns on a narrow screen. */
+     content instead of stretching across the column. Cells wrap, so a table
+     with long text grows taller and stays inside the column. Each cell keeps a
+     minimum width, though: once the column is too narrow to give every cell a
+     readable line, the table stops squeezing and scrolls sideways instead of
+     being crushed into one-word lines. */
 
   .prose table {
     border-collapse: collapse;
@@ -19,9 +21,9 @@
   .prose th,
   .prose td {
     border: 1px solid var(--color-border);
+    min-width: 10em;
     padding: var(--block-space-half) var(--inline-space-half);
     text-align: start;
-    white-space: nowrap;
   }
 
   .prose thead th {
